@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productive Booster</title>
+<style>
+:root{--bg:#f4f7f5;--surface:#fff;--ink:#17231d;--muted:#718078;--green:#16834b;--green2:#e6f4eb;--line:#e5ece7;--orange:#f4a340;--shadow:0 14px 40px rgba(26,56,39,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;padding:28px 22px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px;font-weight:800}
+.brand h1{font-size:21px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.date{font-size:13px;color:var(--muted);font-weight:600}
+.hero{background:linear-gradient(120deg,#145c37,#16834b 65%,#2ca66b);color:white;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.hero p{margin:0;color:#d8f1e2;line-height:1.55}.hero-tag{background:#ffffff20;border:1px solid #ffffff38;border-radius:14px;padding:12px 16px;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:18px}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:27px;font-weight:800;margin-top:8px}.stat-note{font-size:11px;color:var(--muted);margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.panel{padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.panel h3{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.add-form{display:flex;gap:9px;margin-bottom:16px}.add-form input{min-width:0;flex:1;padding:13px 14px;border:1px solid var(--line);border-radius:12px;outline:none;background:#fbfdfb}.add-form input:focus{border-color:var(--green);box-shadow:0 0 0 3px #16834b18}
+.primary{background:var(--green);color:white;padding:0 18px;border-radius:12px;font-weight:700}.primary:hover{background:#106b3c}
+.filters{display:flex;gap:7px;margin-bottom:12px}.filter{padding:7px 11px;border-radius:99px;background:#f0f4f1;color:var(--muted);font-size:12px;font-weight:650}.filter.active{background:var(--green2);color:var(--green)}
+.task-list{display:flex;flex-direction:column;gap:9px}.task{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px 12px;background:#fff}.task input{accent-color:var(--green);width:17px;height:17px}.task-text{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}.task.done .task-text{text-decoration:line-through;color:#9aa69f}.delete{background:transparent;color:#a3afa8;font-size:18px;padding:3px 7px;border-radius:8px}.delete:hover{background:#fff0f0;color:#d14d4d}.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}
+.progress-wrap{background:#edf2ee;border-radius:99px;height:10px;overflow:hidden;margin:13px 0 8px}.progress-bar{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s}
+.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.timer{text-align:center;padding:10px 0 4px}.clock{font-size:46px;font-weight:800;letter-spacing:1px;margin:12px 0}.timer-mode{font-size:12px;color:var(--muted);font-weight:650}.timer-controls{display:flex;justify-content:center;gap:8px}.timer-controls button{padding:10px 16px;border-radius:10px;font-weight:700}.start{background:var(--green);color:white}.reset{background:#eef3ef;color:#536259}
+.tip{margin-top:18px;padding:14px;border-radius:13px;background:#fff8ed;border:1px solid #f8e8cb;color:#76501e;font-size:12px;line-height:1.55}.tip strong{display:block;margin-bottom:4px}
+footer{text-align:center;color:#98a49d;font-size:11px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}}
+@media(max-width:430px){.app{padding:18px 13px 34px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.add-form{flex-direction:column}.primary{padding:12px}.date{display:none}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">✓</div><div><h1>Productive Booster</h1><p>Small steps. Strong momentum.</p></div></div>
+  <div class="date" id="today"></div>
+</header>
+<section class="hero">
+  <div><h2>Make today count.</h2><p>Turn your plans into progress. Add a task, focus on one thing,<br>and celebrate every completed step.</p></div>
+  <div class="hero-tag">🌱 Your daily progress starts here</div>
+</section>
+<section class="stats">
+  <div class="stat"><div class="stat-label">TODAY'S TASKS</div><div class="stat-value" id="totalStat">0</div><div class="stat-note">Tasks on your list</div></div>
+  <div class="stat"><div class="stat-label">COMPLETED</div><div class="stat-value" id="doneStat">0</div><div class="stat-note">Steps finished today</div></div>
+  <div class="stat"><div class="stat-label">DAILY PROGRESS</div><div class="stat-value" id="percentStat">0%</div><div class="stat-note">Keep your momentum going</div></div>
+</section>
+<main class="layout">
+  <section class="panel">
+    <div class="panel-head"><div><h3>My daily goals</h3><div class="sub">What would make today successful?</div></div></div>
+    <form class="add-form" id="taskForm"><input id="taskInput" maxlength="100" placeholder="e.g. Practise Python for 30 minutes" autocomplete="off" required><button class="primary" type="submit">+ Add task</button></form>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="done">Completed</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </section>
+  <aside class="panel">
+    <div class="panel-head"><div><h3>Today's progress</h3><div class="sub">Every completed task matters.</div></div></div>
+    <div class="progress-caption"><span>Completion</span><strong id="progressLabel">0%</strong></div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="sub" id="progressMessage">Add a goal to get started.</div>
+    <div style="height:22px"></div>
+    <div class="panel-head"><div><h3>Focus timer</h3><div class="sub">A little focused time goes a long way.</div></div></div>
+    <div class="timer">
+      <div class="timer-mode" id="timerMode">FOCUS SESSION · 25 MIN</div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="timer-controls"><button class="start" id="startBtn">Start</button><button class="reset" id="resetBtn">Reset</button></div>
+    </div>
+    <div class="tip"><strong>💡 A simple productivity tip</strong>Choose your most important task and give it your full attention before switching to something else.</div>
+  </aside>
+</main>
+<footer>Your tasks are saved in this browser on this device.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const todayKey = new Date().toLocaleDateString('en-CA');
+$('today').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let tasks = JSON.parse(localStorage.getItem('pb_tasks_'+todayKey) || '[]');
+let filter = 'all';
+function save(){localStorage.setItem('pb_tasks_'+todayKey,JSON.stringify(tasks));}
+function render(){
+  const done=tasks.filter(t=>t.done).length, total=tasks.length, pct=total?Math.round(done/total*100):0;
+  $('totalStat').textContent=total;$('doneStat').textContent=done;$('percentStat').textContent=pct+'%';
+  $('progressLabel').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+  $('progressMessage').textContent=total===0?'Add a goal to get started.':pct===100?'Fantastic work — you completed every task!':`${done} of ${total} tasks completed. Keep going!`;
+  const shown=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));
+  $('taskList').innerHTML='';
+  if(!shown.length){$('taskList').innerHTML=`<div class="empty">${tasks.length?'Nothing in this filter yet.':'No tasks yet. Add your first goal above!'}</div>`;return;}
+  shown.forEach(task=>{
+    const row=document.createElement('div');row.className='task'+(task.done?' done':'');
+    const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','Mark task complete');
+    check.addEventListener('change',()=>{task.done=check.checked;save();render();});
+    const label=document.createElement('div');label.className='task-text';label.textContent=task.text;
+    const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete task';del.addEventListener('click',()=>{tasks=tasks.filter(t=>t.id!==task.id);save();render();});
+    row.append(check,label,del);$('taskList').append(row);
+  });
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const text=$('taskInput').value.trim();if(!text)return;tasks.unshift({id:Date.now(),text,done:false});$('taskInput').value='';save();render();});
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));render();}));
+render();
+
+// 25-minute focus timer
+let remaining=25*60, interval=null;
+function showClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');}
+$('startBtn').addEventListener('click',()=>{
+ if(interval){clearInterval(interval);interval=null;$('startBtn').textContent='Resume';return;}
+ $('startBtn').textContent='Pause';
+ interval=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(interval);interval=null;$('startBtn').textContent='Start';$('timerMode').textContent='SESSION COMPLETE 🎉';}},1000);
+});
+$('resetBtn').addEventListener('click',()=>{clearInterval(interval);interval=null;remaining=25*60;showClock();$('startBtn').textContent='Start';$('timerMode').textContent='FOCUS SESSION · 25 MIN';});
+</script>
+</body>
+</html>
